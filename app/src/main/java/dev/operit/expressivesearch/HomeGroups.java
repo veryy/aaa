@@ -23,6 +23,8 @@ final class HomeGroups {
  if(group==2 && v.getId()==id("app_container")){
    TextView t=v.findViewById(id("app_name"));
    if(t!=null && rows.size()<4){Item it=resolveApp(t.getText().toString().trim());if(it!=null&&!rows.contains(it))rows.add(it);}return;}
+ if(group!=2&&v instanceof TextView){TextView t=(TextView)v;String s=t.getText().toString().trim();View target=v;while(!target.isClickable()&&target.getParent() instanceof View && target!=source)target=(View)target.getParent();if(target!=source&&target.isClickable()&&s.length()>1&&!s.matches("[0-9.万亿+]+")&&rows.stream().noneMatch(x->x.target==targetFinal(v)))rows.add(new Item(target,s,null));return;}
+ if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int j=0;j<g.getChildCount();j++)collect(g.getChildAt(j),group,rows);}}
  final Map<String,Item> apps=new HashMap<>(); boolean indexed;
  Item resolveApp(String name){
    if(!indexed){indexed=true;
@@ -54,8 +56,6 @@ final class HomeGroups {
      if(v instanceof ImageView)((ImageView)v).setColorFilter(ink);
    }
  }
- if(group!=2&&v instanceof TextView){TextView t=(TextView)v;String s=t.getText().toString().trim();View target=v;while(!target.isClickable()&&target.getParent() instanceof View && target!=source)target=(View)target.getParent();if(target!=source&&target.isClickable()&&s.length()>1&&!s.matches("[0-9.万亿+]+")&&rows.stream().noneMatch(x->x.target==targetFinal(v)))rows.add(new Item(target,s,null));return;}
- if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int j=0;j<g.getChildCount();j++)collect(g.getChildAt(j),group,rows);}}
  View targetFinal(View v){while(!v.isClickable()&&v.getParent() instanceof View&&v!=source)v=(View)v.getParent();return v;}
  void restore(){if(surface!=null&&surface.getParent() instanceof ViewGroup)((ViewGroup)surface.getParent()).removeView(surface);if(source!=null){source.setAlpha(1);source.setImportantForAccessibility(accessibility);}surface=null;source=null;stamp="";}
  void render(){View host=a.findViewById(id("sv_frame"));ViewGroup cards=a.findViewById(id("card_container"));if(host==null||cards==null||!(host.getParent() instanceof FrameLayout)||!host.isShown()||!prefs.getBoolean("style",true)){if(surface!=null)restore();return;}if(source!=null&&source!=host)restore();

@@ -1,1 +1,1 @@
-<resources><string-array name="xposed_scope"><item>com.android.packageinstaller</item></string-array></resources>
+<resources><string-array name="xposed_scope"><item>com.heytap.quicksearchbox</item></string-array></resources>

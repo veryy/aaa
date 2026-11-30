@@ -1,7 +1,7 @@
 name: Build Android APK
 on:
   push:
-    branches: [main]
+    branches: [expressive-search]
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,19 +19,19 @@ jobs:
           gradle --no-daemon assembleDebug 2>&1 | tee /tmp/build-output || { echo "::error::$(tail -50 /tmp/build-output | sed ":a;N;\$!ba;s/\n/%0A/g")"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
-          name: OnePlus-AutoInstaller-debug
+          name: Expressive-Search-debug
           path: app/build/outputs/apk/debug/*.apk
       - name: Publish APK to build branch
         shell: bash
         run: |
           trap 'echo "::error::publish failed at line $LINENO"' ERR
           set -x
-          cp app/build/outputs/apk/debug/*.apk /tmp/OnePlus-AutoInstaller.apk
+          cp app/build/outputs/apk/debug/*.apk /tmp/Expressive-Search.apk
           git config user.name 'github-actions[bot]'
           git config user.email 'actions@users.noreply.github.com'
           git checkout --orphan built-apk
           git rm -rf . >/dev/null
-          cp /tmp/OnePlus-AutoInstaller.apk ./OnePlus-AutoInstaller.apk
-          git add OnePlus-AutoInstaller.apk
+          cp /tmp/Expressive-Search.apk ./Expressive-Search.apk
+          git add Expressive-Search.apk
           git commit -m 'Publish debug APK'
           git push --force origin built-apk

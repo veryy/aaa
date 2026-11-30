@@ -1,8 +1,18 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android' version '2.2.20'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.2.20'
+}
 android {
     namespace 'dev.operit.expressivesearch'
-    compileSdk 35
+    compileSdk 36
+    buildFeatures { compose true }
+    kotlinOptions { jvmTarget = '17' }
     defaultConfig { applicationId 'dev.operit.expressivesearch'; minSdk 26; targetSdk 28; versionCode 1; versionName '1.0' }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
-dependencies { compileOnly 'de.robv.android.xposed:api:82' }
+dependencies {
+    compileOnly 'de.robv.android.xposed:api:82'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.compose.material3:material3:1.4.0'
+}

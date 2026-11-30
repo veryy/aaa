@@ -1,11 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
- <application android:label="Expressive Search" android:allowBackup="false" android:hasCode="true">
-  <meta-data android:name="xposedmodule" android:value="true" />
-  <meta-data android:name="xposeddescription" android:value="Material Expressive styling for HeyTap Global Search" />
-  <meta-data android:name="xposedminversion" android:value="82" />
-  <meta-data android:name="xposedscope" android:value="com.heytap.quicksearchbox" />
-  <activity android:name="dev.operit.expressivesearch.SettingsActivity" android:exported="true">
-   <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-  </activity>
- </application>
+    <application android:label="Expressive Search" android:allowBackup="false" android:hasCode="true">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="Material-inspired styling for HeyTap Global Search" />
+        <meta-data android:name="xposedsharedprefs" android:value="true" />
+        <meta-data android:name="xposedminversion" android:value="93" />
+        <meta-data android:name="xposedscope" android:value="com.heytap.quicksearchbox" />
+        <activity android:name=".SettingsActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>

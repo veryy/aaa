@@ -22,6 +22,18 @@ public final class Main implements IXposedHookLoadPackage {
     @Override public void handleLoadPackage(XC_LoadPackage.LoadPackageParam pkg) {
         if (!Options.TARGET.equals(pkg.packageName) || !Options.TARGET.equals(pkg.processName)) return;
         XSharedPreferences prefs = new XSharedPreferences("dev.operit.expressivesearch", Options.FILE);
+        XposedHelpers.findAndHookMethod(android.app.Activity.class, "onPostResume", new XC_MethodHook() {
+            final java.util.WeakHashMap<android.app.Activity, Boolean> registered = new java.util.WeakHashMap<>();
+            @Override protected void afterHookedMethod(MethodHookParam p) {
+                android.app.Activity a=(android.app.Activity)p.thisObject;
+                if(!a.getClass().getName().equals("com.heytap.quicksearchbox.ui.activity.SearchHomeActivity")) return;
+                prefs.reload();
+                if(registered.put(a,true)!=null) return;
+                View root=a.getWindow().getDecorView(); HomeGroups groups=new HomeGroups(a,prefs);
+                root.getViewTreeObserver().addOnGlobalLayoutListener(groups::render);
+                root.post(groups::render);
+            }
+        });
         XposedHelpers.findAndHookMethod(LayoutInflater.class, "inflate", int.class,
                 ViewGroup.class, boolean.class, new XC_MethodHook() {
             @Override protected void beforeHookedMethod(MethodHookParam p) {

@@ -93,7 +93,7 @@ public final class Main implements IXposedHookLoadPackage {
         boolean night = (res.getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
         int colorId = group == 0
-                ? (night ? android.R.color.system_accent1_800 : android.R.color.system_accent1_100)
+                ? (night ? android.R.color.system_neutral2_800 : android.R.color.system_neutral2_100)
                 : (night ? android.R.color.system_neutral2_800 : android.R.color.system_neutral2_50);
         int color = res.getColor(colorId, view.getContext().getTheme());
         GradientDrawable shape = new GradientDrawable();
